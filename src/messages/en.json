@@ -25,7 +25,12 @@
     "ai_note": "Practical guides, lessons learned, and deep dives into AI development — from Python scripts to full-stack AI applications."
   },
   "footer": {
-    "credit": "Built with Next.js & Tailwind CSS"
+    "credit": "Exploring AI, one post at a time.",
+    "nav": "Navigate",
+    "blog": "Blog",
+    "about": "About",
+    "info": "Info",
+    "colophon": "Built with Next.js, Tailwind CSS & next-intl."
   },
   "theme": {
     "light": "Light",

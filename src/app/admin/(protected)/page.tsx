@@ -55,10 +55,7 @@ export default function AdminDashboard() {
     try {
       const res = await fetch("/api/deploy", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer true",
-        },
+        headers: { "Content-Type": "application/json", Authorization: "Bearer true" },
         body: JSON.stringify({}),
       });
       const data = await res.json();
@@ -76,14 +73,11 @@ export default function AdminDashboard() {
     try {
       const res = await fetch("/api/deploy", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer true",
-        },
+        headers: { "Content-Type": "application/json", Authorization: "Bearer true" },
         body: JSON.stringify({ slug }),
       });
       const data = await res.json();
-      setDeployMsg(`${slug} 部署成功`);
+      setDeployMsg(`"${slug}" 已部署`);
     } catch {
       setDeployMsg("部署失败");
     } finally {
@@ -99,108 +93,117 @@ export default function AdminDashboard() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">文章管理</h1>
-          <p className="mt-1 text-sm text-gray-500">
-            共 {counts.all} 篇 · 已发布 {counts.published} · 草稿 {counts.draft}
-          </p>
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-xl font-medium text-stone-800" style={{ fontFamily: "'DM Serif Display', serif" }}>
+          文章
+        </h1>
+        <p className="mt-1 text-sm text-stone-400">
+          共 {counts.all} 篇 · 已发布 {counts.published} · 草稿 {counts.draft}
+        </p>
+      </div>
+
+      {/* Actions bar */}
+      <div className="mb-6 flex items-center justify-between flex-wrap gap-3">
+        <div className="flex items-center gap-2">
+          {(["all", "published", "draft"] as const).map((t) => (
+            <button
+              key={t}
+              onClick={() => setTab(t)}
+              className={`cms-btn text-xs ${
+                tab === t ? "cms-btn-primary" : "cms-btn-secondary"
+              }`}
+            >
+              {t === "all" ? `全部 (${counts.all})` : t === "published" ? `已发布 (${counts.published})` : `草稿 (${counts.draft})`}
+            </button>
+          ))}
         </div>
-        <div className="flex gap-3">
-          <a
-            href="/admin/import"
-            className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
-          >
-            从 Obsidian 导入
-          </a>
-          <a
-            href="/admin/posts/new"
-            className="rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-purple-700"
-          >
-            新建文章
-          </a>
+        <div className="flex items-center gap-2">
           <button
             onClick={handleDeployAll}
             disabled={deploying}
-            className="rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+            className="cms-btn cms-btn-secondary text-xs"
           >
-            {deploying ? "部署中..." : "部署全部"}
+            {deploying ? (
+              <><span className="h-3 w-3 rounded-full border-2 border-stone-300 border-t-amber-600 animate-spin" /> 部署中...</>
+            ) : "部署全部"}
           </button>
         </div>
       </div>
 
       {deployMsg && (
-        <div className="mb-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+        <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
           {deployMsg}
         </div>
       )}
 
-      {/* Tabs */}
-      <div className="mb-4 flex gap-1 rounded-xl bg-gray-100 p-1 w-fit">
-        {(["all", "published", "draft"] as const).map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${
-              tab === t
-                ? "bg-white text-gray-900 shadow-sm"
-                : "text-gray-500 hover:text-gray-700"
-            }`}
-          >
-            {t === "all" ? "全部" : t === "published" ? "已发布" : "草稿"}
-          </button>
-        ))}
-      </div>
-
+      {/* Post list */}
       {loading ? (
-        <div className="rounded-2xl border bg-white p-12 text-center text-gray-400">
+        <div className="cms-card flex items-center justify-center py-16 text-sm text-stone-400">
+          <span className="mr-2 h-4 w-4 rounded-full border-2 border-stone-300 border-t-amber-600 animate-spin" />
           加载中...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border bg-white p-12 text-center text-gray-400">
-          {tab === "draft" ? "没有草稿" : "还没有文章"}
+        <div className="cms-card py-16 text-center">
+          <p className="text-sm text-stone-400">
+            {tab === "draft" ? "没有草稿" : "还没有文章"}
+          </p>
+          {tab !== "draft" && (
+            <a
+              href="/admin/posts/new"
+              className="mt-3 inline-block text-sm text-amber-600 hover:text-amber-700"
+            >
+              创建第一篇 &rarr;
+            </a>
+          )}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2">
           {filtered.map((post) => (
             <div
               key={post.slug}
-              className="flex items-center justify-between rounded-2xl border bg-white px-6 py-4 transition hover:shadow-sm"
+              className="cms-card flex items-center gap-4 px-5 py-3.5"
             >
+              {/* Status dot */}
+              <div className="shrink-0 flex items-center justify-center w-5">
+                <div
+                  className={`h-2 w-2 rounded-full ${
+                    post.published ? "bg-emerald-500" : "bg-stone-300"
+                  }`}
+                />
+              </div>
+
+              {/* Content */}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span
-                    className={`h-2 w-2 shrink-0 rounded-full ${
-                      post.published ? "bg-green-500" : "bg-amber-400"
-                    }`}
-                  />
-                  <h3 className="truncate font-medium text-gray-900">
+                  <span className="truncate text-sm font-medium text-stone-800">
                     {post.titleZh || post.title}
-                  </h3>
-                  <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-500">
+                  </span>
+                  <span className="shrink-0 font-mono text-[10px] text-stone-400">
                     {post.slug}
                   </span>
                   {!post.published && (
-                    <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
+                    <span className="shrink-0 rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[10px] font-medium text-stone-500">
                       草稿
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 text-sm text-gray-400">{post.date}</p>
+                <p className="mt-0.5 font-mono text-[11px] text-stone-400">{post.date}</p>
               </div>
-              <div className="ml-4 flex shrink-0 items-center gap-1.5">
-                {!post.published && (
+
+              {/* Actions */}
+              <div className="flex shrink-0 items-center gap-1">
+                {!post.published ? (
                   <button
                     onClick={() => handleTogglePublish(post)}
-                    className="rounded-lg px-3 py-1.5 text-sm text-green-600 hover:bg-green-50"
+                    className="cms-btn cms-btn-ghost text-[11px] text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700"
                   >
                     发布
                   </button>
-                )}
-                {post.published && (
+                ) : (
                   <button
                     onClick={() => handleTogglePublish(post)}
-                    className="rounded-lg px-3 py-1.5 text-sm text-amber-600 hover:bg-amber-50"
+                    className="cms-btn cms-btn-ghost text-[11px] text-stone-500 hover:text-stone-700"
                   >
                     下架
                   </button>
@@ -208,19 +211,21 @@ export default function AdminDashboard() {
                 <button
                   onClick={() => handlePublishAndDeploy(post.slug)}
                   disabled={publishingSlug === post.slug}
-                  className="rounded-lg px-3 py-1.5 text-sm text-purple-600 hover:bg-purple-50 disabled:opacity-50"
+                  className="cms-btn cms-btn-ghost text-[11px] text-amber-600 hover:bg-amber-50 hover:text-amber-700 disabled:opacity-50"
                 >
-                  {publishingSlug === post.slug ? "部署中..." : "部署此篇"}
+                  {publishingSlug === post.slug ? (
+                    <><span className="h-3 w-3 rounded-full border-2 border-stone-300 border-t-amber-600 animate-spin" /> 部署中</>
+                  ) : "部署"}
                 </button>
                 <a
                   href={`/admin/posts/${post.slug}`}
-                  className="rounded-lg px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100"
+                  className="cms-btn cms-btn-ghost text-[11px]"
                 >
                   编辑
                 </a>
                 <button
                   onClick={() => handleDelete(post.slug)}
-                  className="rounded-lg px-3 py-1.5 text-sm text-red-500 hover:bg-red-50"
+                  className="cms-btn cms-btn-danger text-[11px]"
                 >
                   删除
                 </button>

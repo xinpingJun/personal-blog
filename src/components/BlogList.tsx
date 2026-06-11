@@ -16,7 +16,7 @@ export default async function BlogList({
   if (posts.length === 0) {
     return (
       <section className="px-6 pb-16 text-center">
-        <p className="text-gray-500 dark:text-gray-400">{t("no_posts")}</p>
+        <p className="text-sm text-[var(--color-muted)]">{t("no_posts")}</p>
       </section>
     );
   }
@@ -25,21 +25,24 @@ export default async function BlogList({
 
   return (
     <section className="px-6 pb-16">
-      <h2 className="mb-8 text-2xl font-bold text-gray-900 dark:text-white">
+      <h2
+        className="mb-8 text-2xl font-semibold text-[var(--color-text)]"
+        style={{ fontFamily: "'DM Serif Display', serif" }}
+      >
         {t("title")}
       </h2>
-      <div className="space-y-6">
+      <div className="space-y-4">
         {displayPosts.map((post, i) => (
           <BlogCard key={post.slug} {...post} index={i} />
         ))}
       </div>
       {showViewAll && posts.length > 3 && (
-        <div className="mt-8 text-center">
+        <div className="mt-10 text-center">
           <Link
             href="/blog"
-            className="inline-block rounded-xl border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-purple-400 hover:text-purple-600 dark:border-gray-600 dark:text-gray-300 dark:hover:border-purple-400 dark:hover:text-purple-400"
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] px-5 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
           >
-            {t("read_more")}
+            {t("read_more")} <span>&rarr;</span>
           </Link>
         </div>
       )}

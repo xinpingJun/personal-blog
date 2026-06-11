@@ -25,7 +25,12 @@
     "ai_note": "实用的教程、经验总结和对 AI 开发的深入探讨 — 从 Python 脚本到全栈 AI 应用。"
   },
   "footer": {
-    "credit": "使用 Next.js & Tailwind CSS 构建"
+    "credit": "探索 AI，一次一篇。",
+    "nav": "导航",
+    "blog": "文章",
+    "about": "关于",
+    "info": "信息",
+    "colophon": "使用 Next.js、Tailwind CSS 和 next-intl 构建"
   },
   "theme": {
     "light": "亮色",

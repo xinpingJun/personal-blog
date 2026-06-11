@@ -1,6 +1,5 @@
 "use client";
 import { Link } from "@/i18n/navigation";
-import { motion } from "framer-motion";
 
 interface BlogCardProps {
   title: string;
@@ -11,57 +10,65 @@ interface BlogCardProps {
   index: number;
 }
 
-const tagColors: Record<string, { bg: string; text: string }> = {
-  AI: { bg: "rgba(168, 85, 247, 0.1)", text: "#a855f7" },
-  LLM: { bg: "rgba(59, 130, 246, 0.1)", text: "#3b82f6" },
-  Python: { bg: "rgba(34, 197, 94, 0.1)", text: "#16a34a" },
-  Tutorial: { bg: "rgba(249, 115, 22, 0.1)", text: "#f97316" },
-  React: { bg: "rgba(66, 66, 250, 0.1)", text: "var(--color-primary)" },
-  Nextjs: { bg: "rgba(107, 114, 128, 0.1)", text: "var(--color-text)" },
-  CSS: { bg: "rgba(255, 107, 107, 0.1)", text: "#ff6b6b" },
-  JavaScript: { bg: "rgba(255, 217, 61, 0.15)", text: "#b8860b" },
-  TypeScript: { bg: "rgba(66, 66, 250, 0.1)", text: "var(--color-primary)" },
-  Design: { bg: "rgba(168, 85, 247, 0.1)", text: "#a855f7" },
-  RAG: { bg: "rgba(236, 72, 153, 0.1)", text: "#ec4899" },
+const tagColors: Record<string, string> = {
+  AI: "#d97706",
+  LLM: "#2563eb",
+  Python: "#059669",
+  Tutorial: "#d97706",
+  React: "#2563eb",
+  Nextjs: "#57534e",
+  CSS: "#dc2626",
+  JavaScript: "#ca8a04",
+  TypeScript: "#2563eb",
+  Design: "#9333ea",
+  RAG: "#be185d",
 };
+
+function getTagStyle(tag: string) {
+  const color = tagColors[tag] || "#78716c";
+  return { backgroundColor: `${color}12`, color };
+}
 
 export default function BlogCard({ title, description, date, tags, slug, index }: BlogCardProps) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.08, duration: 0.4 }}
+    <Link
+      href={`/blog/${slug}`}
+      className="group block rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-6 py-6 transition-all duration-300 hover:border-[var(--color-accent)] hover:shadow-sm hover:-translate-y-0.5"
+      style={{
+        animation: `fadeIn 0.4s ease-out both`,
+        animationDelay: `${index * 0.06}s`,
+      }}
     >
-      <Link
-        href={`/blog/${slug}`}
-        className="group block rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 transition hover:shadow-md"
-        style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
-      >
-        <div className="mb-3 flex flex-wrap gap-2">
-          {tags.map((tag) => {
-            const colors = tagColors[tag] || {
-              bg: "rgba(107, 114, 128, 0.1)",
-              text: "#6b7280",
-            };
-            return (
-              <span
-                key={tag}
-                className="rounded-full px-3 py-1 text-xs font-medium"
-                style={{ backgroundColor: colors.bg, color: colors.text }}
-              >
-                {tag}
-              </span>
-            );
-          })}
-        </div>
-        <h2 className="mb-2 text-xl font-bold text-[var(--color-text)] transition group-hover:text-[var(--color-primary)]">
+      <article>
+        {/* Date as quiet eybrow */}
+        <time className="text-xs text-[var(--color-muted)] opacity-50">{date}</time>
+
+        {/* Title */}
+        <h2
+          className="mt-1.5 text-lg font-semibold leading-snug text-[var(--color-text)] transition-colors group-hover:text-[var(--color-accent)]"
+          style={{ fontFamily: "'DM Serif Display', serif" }}
+        >
           {title}
         </h2>
-        <p className="mb-3 leading-relaxed text-[var(--color-muted)]">
+
+        {/* Description */}
+        <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] line-clamp-2">
           {description}
         </p>
-        <time className="text-sm text-[var(--color-muted)]">{date}</time>
-      </Link>
-    </motion.article>
+
+        {/* Tags */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-md px-2 py-0.5 text-[11px] font-medium"
+              style={getTagStyle(tag)}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </article>
+    </Link>
   );
 }

@@ -3,6 +3,17 @@ import fs from "fs";
 import path from "path";
 import { readPosts, savePosts, Post } from "@/lib/posts";
 
+function slugify(text: string): string {
+  // Remove Chinese characters and special chars, keep ASCII
+  return text
+    .toLowerCase()
+    .replace(/[\u4e00-\u9fff]+/g, "") // remove CJK
+    .replace(/[^\w\s-]/g, "")         // remove special chars
+    .replace(/[\s_]+/g, "-")          // spaces to hyphens
+    .replace(/^-+|-+$/g, "")          // trim hyphens
+    .substring(0, 60) || "imported";
+}
+
 export async function POST(request: NextRequest) {
   try {
     const { filePath } = await request.json();
@@ -14,37 +25,23 @@ export async function POST(request: NextRequest) {
     const content = fs.readFileSync(filePath, "utf-8");
     const lines = content.split("\n");
 
-    // Parse title from first heading
     let title = "";
-    let titleZh = "";
     let date = new Date().toISOString().split("T")[0];
 
     for (const line of lines) {
       const h1 = line.match(/^#\s+(.+)/);
-      if (h1) {
-        title = h1[1].trim();
-        titleZh = h1[1].trim();
-        break;
-      }
+      if (h1) { title = h1[1].trim(); break; }
     }
 
     if (!title) {
       title = path.basename(filePath, ".md");
-      titleZh = title;
     }
 
-    // Try to find date in content
     const dateMatch = content.match(/(\d{4}-\d{2}-\d{2})/);
     if (dateMatch) date = dateMatch[1];
 
-    // Generate slug
-    const slug = title
-      .toLowerCase()
-      .replace(/[^\w\u4e00-\u9fff]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .substring(0, 60);
+    const slug = slugify(title);
 
-    // Check for duplicate slug
     const posts = readPosts();
     let finalSlug = slug;
     let counter = 1;
@@ -56,7 +53,7 @@ export async function POST(request: NextRequest) {
     const newPost: Post = {
       slug: finalSlug,
       title,
-      titleZh,
+      titleZh: title,
       description: content.substring(0, 150).replace(/[#*>`\n]/g, " ").trim(),
       descriptionZh: content.substring(0, 150).replace(/[#*>`\n]/g, " ").trim(),
       date,

@@ -10,17 +10,9 @@ export default function NewPostPage() {
   const [error, setError] = useState("");
 
   const [form, setForm] = useState({
-    slug: "",
-    title: "",
-    titleZh: "",
-    description: "",
-    descriptionZh: "",
+    slug: "", title: "", titleZh: "", description: "", descriptionZh: "",
     date: new Date().toISOString().split("T")[0],
-    tags: "",
-    tagsZh: "",
-    content: "",
-    contentZh: "",
-    published: false,
+    tags: "", tagsZh: "", content: "", contentZh: "", published: false,
   });
 
   function update(key: string, value: string | boolean) {
@@ -28,137 +20,106 @@ export default function NewPostPage() {
   }
 
   async function handleSave(published: boolean) {
-    setSaving(true);
-    setError("");
-
+    setSaving(true); setError("");
     const body = {
-      slug: form.slug,
-      title: form.title,
-      titleZh: form.titleZh,
-      description: form.description,
-      descriptionZh: form.descriptionZh,
+      slug: form.slug, title: form.title, titleZh: form.titleZh,
+      description: form.description, descriptionZh: form.descriptionZh,
       date: form.date,
       tags: form.tags.split(",").map((t) => t.trim()).filter(Boolean),
       tagsZh: form.tagsZh.split(",").map((t) => t.trim()).filter(Boolean),
-      content: form.content,
-      contentZh: form.contentZh,
-      published,
+      content: form.content, contentZh: form.contentZh, published,
     };
-
     const res = await fetch("/api/posts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
     });
-
-    if (res.ok) {
-      router.push("/admin");
-    } else {
-      const data = await res.json();
-      setError(data.error || "创建失败");
-      setSaving(false);
-    }
+    if (res.ok) router.push("/admin");
+    else { const d = await res.json(); setError(d.error || "创建失败"); setSaving(false); }
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.slug || !form.title || !form.titleZh) {
-      setError("请填写 Slug、英文标题和中文标题");
-      return;
-    }
+    if (!form.slug || !form.title || !form.titleZh) { setError("请填写 Slug、英文标题和中文标题"); return; }
     await handleSave(form.published);
   }
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">新建文章</h1>
+      <h1 className="mb-8 text-xl font-medium text-stone-800" style={{ fontFamily: "'DM Serif Display', serif" }}>新建文章</h1>
 
-      {error && (
-        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
-          {error}
-        </div>
-      )}
+      {error && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">{error}</div>}
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="rounded-2xl border bg-white p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
-            基本信息
-          </h2>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Slug（URL 标识）" hint="如：my-article">
-              <input value={form.slug} onChange={(e) => update("slug", e.target.value)} placeholder="article-slug" required className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+        <Section title="基本信息">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Slug" hint="URL 标识，如 my-article">
+              <input value={form.slug} onChange={(e) => update("slug", e.target.value)} placeholder="article-slug" required className="cms-input w-full" />
             </Field>
-            <Field label="日期" hint="YYYY-MM-DD">
-              <input type="date" value={form.date} onChange={(e) => update("date", e.target.value)} required className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+            <Field label="日期">
+              <input type="date" value={form.date} onChange={(e) => update("date", e.target.value)} required className="cms-input w-full" />
             </Field>
           </div>
-        </div>
+        </Section>
 
-        <div className="rounded-2xl border bg-white p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
-            标题与描述
-          </h2>
-          <div className="grid gap-5 sm:grid-cols-2">
+        <Section title="标题与简介">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="标题（英文）">
-              <input value={form.title} onChange={(e) => update("title", e.target.value)} placeholder="English Title" required className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+              <input value={form.title} onChange={(e) => update("title", e.target.value)} placeholder="English Title" required className="cms-input w-full" />
             </Field>
             <Field label="标题（中文）">
-              <input value={form.titleZh} onChange={(e) => update("titleZh", e.target.value)} placeholder="中文标题" required className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+              <input value={form.titleZh} onChange={(e) => update("titleZh", e.target.value)} placeholder="中文标题" required className="cms-input w-full" />
             </Field>
           </div>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Field label="简介（英文）">
-              <textarea value={form.description} onChange={(e) => update("description", e.target.value)} placeholder="English description..." rows={3} required className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+              <textarea value={form.description} onChange={(e) => update("description", e.target.value)} placeholder="English description..." rows={3} required className="cms-input w-full resize-none" />
             </Field>
             <Field label="简介（中文）">
-              <textarea value={form.descriptionZh} onChange={(e) => update("descriptionZh", e.target.value)} placeholder="中文简介..." rows={3} required className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+              <textarea value={form.descriptionZh} onChange={(e) => update("descriptionZh", e.target.value)} placeholder="中文简介..." rows={3} required className="cms-input w-full resize-none" />
             </Field>
           </div>
-        </div>
+        </Section>
 
-        <div className="rounded-2xl border bg-white p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">标签</h2>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="标签（英文）" hint="逗号分隔，如：AI, LLM, Tutorial">
-              <input value={form.tags} onChange={(e) => update("tags", e.target.value)} placeholder="AI, LLM, Tutorial" className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
-            </Field>
-            <Field label="标签（中文）" hint="逗号分隔，如：AI, 教程">
-              <input value={form.tagsZh} onChange={(e) => update("tagsZh", e.target.value)} placeholder="AI, 大语言模型, 教程" className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
-            </Field>
+        <Section title="标签">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="英文" hint="逗号分隔"><input value={form.tags} onChange={(e) => update("tags", e.target.value)} placeholder="AI, LLM, Tutorial" className="cms-input w-full" /></Field>
+            <Field label="中文" hint="逗号分隔"><input value={form.tagsZh} onChange={(e) => update("tagsZh", e.target.value)} placeholder="AI, 大语言模型, 教程" className="cms-input w-full" /></Field>
           </div>
-        </div>
+        </Section>
 
-        <div className="rounded-2xl border bg-white p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">文章内容</h2>
-          <div className="grid gap-5 lg:grid-cols-2">
-            <MarkdownEditor value={form.content} onChange={(v) => update("content", v)} label="正文（英文 / Markdown）" placeholder="Write your article in Markdown..." />
-            <MarkdownEditor value={form.contentZh} onChange={(v) => update("contentZh", v)} label="正文（中文 / Markdown）" placeholder="用 Markdown 撰写文章..." />
+        <Section title="正文">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <MarkdownEditor value={form.content} onChange={(v) => update("content", v)} label="英文" placeholder="Write in Markdown..." />
+            <MarkdownEditor value={form.contentZh} onChange={(v) => update("contentZh", v)} label="中文" placeholder="用 Markdown 撰写..." />
           </div>
-        </div>
+        </Section>
 
-        <div className="rounded-2xl border bg-white p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">发布状态</h2>
+        <Section title="发布">
           <label className="flex items-center gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={form.published}
-              onChange={(e) => update("published", e.target.checked)}
-              className="h-5 w-5 rounded border-gray-300 text-purple-600 focus:ring-purple-500"
-            />
+            <input type="checkbox" checked={form.published} onChange={(e) => update("published", e.target.checked)}
+              className="h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500 focus:ring-offset-0" />
             <div>
-              <span className="text-sm font-medium text-gray-700">创建后立即发布</span>
-              <p className="text-xs text-gray-400">不勾选则保存为草稿</p>
+              <span className="text-sm font-medium text-stone-700">创建后立即发布</span>
+              <p className="text-xs text-stone-400">不勾选则保存为草稿</p>
             </div>
           </label>
-        </div>
+        </Section>
 
-        <div className="flex gap-3">
-          <button type="submit" disabled={saving} className="rounded-xl bg-purple-600 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-purple-700 disabled:opacity-50">
+        <div className="flex gap-3 pt-2">
+          <button type="submit" disabled={saving} className="cms-btn cms-btn-primary">
             {saving ? "保存中..." : "创建文章"}
           </button>
-          <a href="/admin" className="rounded-xl border border-gray-200 bg-white px-6 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50">取消</a>
+          <a href="/admin" className="cms-btn cms-btn-secondary">取消</a>
         </div>
       </form>
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="cms-card p-5">
+      <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-stone-400">{title}</h2>
+      {children}
     </div>
   );
 }
@@ -166,9 +127,9 @@ export default function NewPostPage() {
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-gray-700">{label}</span>
+      <span className="mb-1 block text-xs font-medium text-stone-600">{label}</span>
       {children}
-      {hint && <p className="mt-1 text-xs text-gray-400">{hint}</p>}
+      {hint && <p className="mt-1 text-[11px] text-stone-400">{hint}</p>}
     </label>
   );
 }
