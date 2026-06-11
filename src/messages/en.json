@@ -19,7 +19,7 @@
   },
   "about": {
     "title": "About Me",
-    "content": "I'm a developer and designer who loves building beautiful, interactive web experiences. This is my personal corner of the internet where I share what I'm learning and building."
+    "content": "I'm a developer and designer who loves building beautiful, interactive web experiences. I enjoy working with modern technologies like React, Next.js, and Tailwind CSS to create delightful user interfaces."
   },
   "footer": {
     "credit": "Built with Next.js & Tailwind CSS"

@@ -16,39 +16,46 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-gray-200/60 bg-white/80 backdrop-blur-lg dark:border-gray-800/60 dark:bg-gray-950/80">
+    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-blurred-bg)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
         <Link href="/" className="group flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 to-pink-500">
-            <span className="text-sm font-bold text-white">B</span>
-          </div>
-          <span className="text-lg font-bold text-gray-900 dark:text-white">Blog</span>
+          <motion.div
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white text-sm font-bold"
+            whileHover={{ scale: 1.1, rotate: -5 }}
+            whileTap={{ scale: 0.9 }}
+          >
+            B
+          </motion.div>
+          <span className="text-lg font-bold" style={{ fontFamily: "'Sriracha', cursive" }}>
+            Blog
+          </span>
         </Link>
 
-        <nav className="flex items-center gap-6">
+        <nav className="flex items-center gap-1 sm:gap-2">
           {navItems.map((item) => {
             const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative text-sm font-medium transition-colors ${
+                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? "text-purple-600 dark:text-purple-400"
-                    : "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                    ? "text-[var(--color-primary)]"
+                    : "text-[var(--color-muted)] hover:text-[var(--color-text)]"
                 }`}
               >
                 {t(item.key)}
                 {isActive && (
                   <motion.div
                     layoutId="nav-underline"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-purple-500"
+                    className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[var(--color-primary)]"
+                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
                   />
                 )}
               </Link>
             );
           })}
-          <div className="flex items-center gap-2 pl-2">
+          <div className="ml-2 flex items-center gap-2">
             <LanguageSwitcher />
             <ThemeToggle />
           </div>

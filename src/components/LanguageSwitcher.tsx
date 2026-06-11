@@ -8,16 +8,15 @@ export default function LanguageSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
   const target = locale === "zh" ? "en" : "zh";
-  const label = locale === "zh" ? "EN" : "中文";
 
   return (
     <motion.button
       onClick={() => router.replace(pathname, { locale: target })}
-      className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:border-purple-400 hover:text-purple-600 dark:border-gray-600 dark:text-gray-300 dark:hover:border-purple-400 dark:hover:text-purple-400"
+      className="rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >
-      {label}
+      {locale === "zh" ? "EN" : "中文"}
     </motion.button>
   );
 }

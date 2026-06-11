@@ -7,17 +7,20 @@ export default function ThemeToggle() {
   return (
     <motion.button
       onClick={toggle}
-      className="relative h-8 w-14 rounded-full bg-gray-200 p-1 transition-colors dark:bg-gray-700"
-      whileTap={{ scale: 0.95 }}
-      aria-label="Toggle theme"
+      className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] text-sm transition-colors hover:border-[var(--color-primary)]"
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.9 }}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >
-      <motion.div
-        className="flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-md dark:bg-gray-900"
-        animate={{ x: theme === "dark" ? 24 : 0 }}
-        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+      <motion.span
+        key={theme}
+        initial={{ rotate: -90, opacity: 0 }}
+        animate={{ rotate: 0, opacity: 1 }}
+        exit={{ rotate: 90, opacity: 0 }}
+        transition={{ duration: 0.2 }}
       >
-        {theme === "dark" ? "🌙" : "☀️"}
-      </motion.div>
+        {theme === "dark" ? "☀️" : "🌙"}
+      </motion.span>
     </motion.button>
   );
 }

@@ -19,7 +19,7 @@
   },
   "about": {
     "title": "关于我",
-    "content": "我是一名开发者和设计师，热爱构建美观、交互丰富的 Web 体验。这是我的个人小站，分享我正在学习和构建的东西。"
+    "content": "我是一名开发者和设计师，热爱构建美观、交互丰富的 Web 体验。我喜欢使用 React、Next.js 和 Tailwind CSS 等现代技术来创建令人愉悦的用户界面。"
   },
   "footer": {
     "credit": "使用 Next.js & Tailwind CSS 构建"

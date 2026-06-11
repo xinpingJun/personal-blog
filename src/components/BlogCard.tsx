@@ -11,47 +11,61 @@ interface BlogCardProps {
   index: number;
 }
 
-const tagColors: Record<string, string> = {
-  React: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
-  Nextjs: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
-  CSS: "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300",
-  JavaScript: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300",
-  TypeScript: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
-  Design: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300",
-  Tutorial: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
+const tagColors: Record<string, { bg: string; text: string }> = {
+  React: { bg: "rgba(66, 66, 250, 0.1)", text: "var(--color-primary)" },
+  Nextjs: { bg: "rgba(107, 114, 128, 0.1)", text: "var(--color-text)" },
+  CSS: { bg: "rgba(255, 107, 107, 0.1)", text: "#ff6b6b" },
+  JavaScript: { bg: "rgba(255, 217, 61, 0.15)", text: "#b8860b" },
+  TypeScript: { bg: "rgba(66, 66, 250, 0.1)", text: "var(--color-primary)" },
+  Design: { bg: "rgba(168, 85, 247, 0.1)", text: "#a855f7" },
+  Tutorial: { bg: "rgba(34, 197, 94, 0.1)", text: "#16a34a" },
 };
 
 export default function BlogCard({ title, description, date, tags, slug, index }: BlogCardProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.5 }}
+      transition={{ delay: index * 0.08, duration: 0.4 }}
     >
       <Link
         href={`/blog/${slug}`}
-        className="group block rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-1 hover:border-purple-300 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900 dark:hover:border-purple-700 dark:hover:shadow-purple-900/20"
+        className="group relative block overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
+        style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
       >
-        <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-          <time>{date}</time>
-        </div>
-        <h3 className="mt-2 text-xl font-bold text-gray-900 transition-colors group-hover:text-purple-600 dark:text-white dark:group-hover:text-purple-400">
-          {title}
-        </h3>
-        <p className="mt-2 leading-relaxed text-gray-600 dark:text-gray-400">
-          {description}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className={`rounded-full px-3 py-1 text-xs font-medium ${
-                tagColors[tag] || "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400"
-              }`}
-            >
-              {tag}
-            </span>
-          ))}
+        {/* Hover gradient overlay */}
+        <div
+          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{
+            background: "linear-gradient(135deg, var(--color-primary) 0%, transparent 50%)",
+            opacity: 0.03,
+          }}
+        />
+
+        <div className="relative">
+          <div className="flex items-center gap-2 text-sm text-[var(--color-muted)]">
+            <time>{date}</time>
+          </div>
+          <h3 className="mt-2 text-xl font-bold transition-colors duration-300 group-hover:text-[var(--color-primary)] sm:text-2xl">
+            {title}
+          </h3>
+          <p className="mt-3 leading-relaxed text-[var(--color-muted)]">
+            {description}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {tags.map((tag) => {
+              const color = tagColors[tag] || { bg: "rgba(107, 114, 128, 0.1)", text: "var(--color-muted)" };
+              return (
+                <span
+                  key={tag}
+                  className="rounded-full px-3 py-1 text-xs font-medium"
+                  style={{ background: color.bg, color: color.text }}
+                >
+                  {tag}
+                </span>
+              );
+            })}
+          </div>
         </div>
       </Link>
     </motion.article>
