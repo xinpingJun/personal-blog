@@ -1,0 +1,31 @@
+{
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "about": "About"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "Your Name",
+    "subtitle": "I write about web development, design, and creative coding.",
+    "cta": "Read my blog",
+    "cta_about": "About me"
+  },
+  "blog": {
+    "title": "Latest Posts",
+    "read_more": "Read more →",
+    "no_posts": "No posts yet. Check back soon!",
+    "back": "← Back to blog"
+  },
+  "about": {
+    "title": "About Me",
+    "content": "I'm a developer and designer who loves building beautiful, interactive web experiences. This is my personal corner of the internet where I share what I'm learning and building."
+  },
+  "footer": {
+    "credit": "Built with Next.js & Tailwind CSS"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  }
+}
