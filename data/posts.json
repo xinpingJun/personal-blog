@@ -6,10 +6,19 @@
     "description": "Learn how to craft effective prompts for large language models, from basic techniques to advanced patterns like chain-of-thought and few-shot learning.",
     "descriptionZh": "学习如何为大语言模型编写高效的提示词，从基础技巧到链式思考和少样本学习等高级模式。",
     "date": "2026-06-11",
-    "tags": ["AI", "LLM", "Tutorial"],
-    "tagsZh": ["AI", "大语言模型", "教程"],
+    "tags": [
+      "AI",
+      "LLM",
+      "Tutorial"
+    ],
+    "tagsZh": [
+      "AI",
+      "大语言模型",
+      "教程"
+    ],
     "content": "Prompt engineering is the art of communicating with AI models effectively. In this guide, I'll cover the key techniques I've learned from building production AI applications. We'll start with basic principles like being specific and providing context, then move to advanced patterns like chain-of-thought prompting, few-shot learning, and structured output generation.",
-    "contentZh": "提示工程是与 AI 模型有效沟通的艺术。在这篇指南中，我会分享从构建生产级 AI 应用中学到的关键技术。我们从基本原开始——比如明确具体、提供上下文，然后深入到链式思考提示、少样本学习和结构化输出生成等高级模式。"
+    "contentZh": "提示工程是与 AI 模型有效沟通的艺术。在这篇指南中，我会分享从构建生产级 AI 应用中学到的关键技术。我们从基本原开始——比如明确具体、提供上下文，然后深入到链式思考提示、少样本学习和结构化输出生成等高级模式。",
+    "published": true
   },
   {
     "slug": "building-ai-agents",
@@ -18,10 +27,19 @@
     "description": "A hands-on introduction to building autonomous AI agents that can reason, use tools, and complete complex tasks.",
     "descriptionZh": "一个动手实践的入门指南，教你构建能推理、使用工具和完成复杂任务的自主 AI Agent。",
     "date": "2026-06-08",
-    "tags": ["AI", "Python", "Tutorial"],
-    "tagsZh": ["AI", "Python", "教程"],
+    "tags": [
+      "AI",
+      "Python",
+      "Tutorial"
+    ],
+    "tagsZh": [
+      "AI",
+      "Python",
+      "教程"
+    ],
     "content": "AI agents represent a paradigm shift in how we interact with AI. Instead of simple Q&A, agents can break down complex tasks, use external tools, and iterate toward solutions. In this post, I'll walk through building a practical agent using LangChain that can search the web, run code, and generate reports.",
-    "contentZh": "AI Agent 代表了人与 AI 交互方式的范式转变。不再是简单的问答，Agent 可以分解复杂任务、使用外部工具并迭代地找到解决方案。在这篇文章中，我会带你用 LangChain 构建一个能搜索网页、运行代码和生成报告的实用 Agent。"
+    "contentZh": "AI Agent 代表了人与 AI 交互方式的范式转变。不再是简单的问答，Agent 可以分解复杂任务、使用外部工具并迭代地找到解决方案。在这篇文章中，我会带你用 LangChain 构建一个能搜索网页、运行代码和生成报告的实用 Agent。",
+    "published": true
   },
   {
     "slug": "rag-systems-explained",
@@ -30,10 +48,19 @@
     "description": "Everything you need to know about Retrieval-Augmented Generation — chunking strategies, embedding models, vector databases, and evaluation.",
     "descriptionZh": "关于检索增强生成你需要知道的一切——分块策略、嵌入模型、向量数据库和评估方法。",
     "date": "2026-06-05",
-    "tags": ["AI", "LLM", "Python"],
-    "tagsZh": ["AI", "大语言模型", "Python"],
+    "tags": [
+      "AI",
+      "LLM",
+      "Python"
+    ],
+    "tagsZh": [
+      "AI",
+      "大语言模型",
+      "Python"
+    ],
     "content": "Retrieval-Augmented Generation (RAG) is one of the most practical AI patterns for production applications. By combining retrieval from a knowledge base with generative AI, RAG systems can provide accurate, up-to-date answers. This post covers document chunking strategies, embedding model selection, vector database setup, and evaluation metrics.",
-    "contentZh": "检索增强生成（RAG）是生产级应用中最实用的 AI 模式之一。通过从知识库检索结合生成式 AI，RAG 系统能提供准确、最新的答案。这篇文章涵盖文档分块策略、嵌入模型选择、向量数据库搭建和评估指标。"
+    "contentZh": "检索增强生成（RAG）是生产级应用中最实用的 AI 模式之一。通过从知识库检索结合生成式 AI，RAG 系统能提供准确、最新的答案。这篇文章涵盖文档分块策略、嵌入模型选择、向量数据库搭建和评估指标。",
+    "published": true
   },
   {
     "slug": "fine-tuning-llms",
@@ -42,9 +69,44 @@
     "description": "How to fine-tune open-source language models with limited compute using LoRA, QLoRA, and other efficient techniques.",
     "descriptionZh": "如何使用 LoRA、QLoRA 等高效技术在有限算力下微调开源语言模型。",
     "date": "2026-06-02",
-    "tags": ["AI", "LLM", "Python"],
-    "tagsZh": ["AI", "大语言模型", "Python"],
+    "tags": [
+      "AI",
+      "LLM",
+      "Python"
+    ],
+    "tagsZh": [
+      "AI",
+      "大语言模型",
+      "Python"
+    ],
     "content": "Fine-tuning doesn't require a supercomputer anymore. With techniques like LoRA and QLoRA, you can adapt powerful models to your domain with a single GPU. In this post, I'll share my workflow for fine-tuning Mistral and Llama models for specific tasks, including data preparation, training configuration, and evaluation.",
-    "contentZh": "微调不再需要超级计算机了。借助 LoRA 和 QLoRA 等技术，你可以在单 GPU 上将强大的模型适配到你的领域。在这篇文章中，我会分享微调 Mistral 和 Llama 模型的工作流，包括数据准备、训练配置和评估。"
+    "contentZh": "微调不再需要超级计算机了。借助 LoRA 和 QLoRA 等技术，你可以在单 GPU 上将强大的模型适配到你的领域。在这篇文章中，我会分享微调 Mistral 和 Llama 模型的工作流，包括数据准备、训练配置和评估。",
+    "published": true
+  },
+  {
+    "slug": "每日感悟",
+    "title": "每日感悟",
+    "titleZh": "每日感悟",
+    "description": "--- created: 2026-05-20 updated: 2026-05-31 tags: [个人, 感悟] type: reflection ---    每日感悟     一段话    也许有时候你特别渴望找一个人聊聊，但是到最后你会发现，有些事是不能告诉别人的，有些事是不必告诉别人的，",
+    "descriptionZh": "--- created: 2026-05-20 updated: 2026-05-31 tags: [个人, 感悟] type: reflection ---    每日感悟     一段话    也许有时候你特别渴望找一个人聊聊，但是到最后你会发现，有些事是不能告诉别人的，有些事是不必告诉别人的，",
+    "date": "2026-05-20",
+    "tags": [],
+    "tagsZh": [],
+    "content": "---\ncreated: 2026-05-20\nupdated: 2026-05-31\ntags: [个人, 感悟]\ntype: reflection\n---\n\n# 每日感悟\n\n## 一段话\n\n> 也许有时候你特别渴望找一个人聊聊，但是到最后你会发现，有些事是不能告诉别人的，有些事是不必告诉别人的，有些事是不能用言语告诉别人的，有些事即使告诉了别人，别人也理解不了。终究要学会自己撑伞，自己消化。\n\n## 关于自媒体的思考\n\n### 如何开始\n\n1. **立即开始** — 不要等待完美时机\n2. **按需学习** — 实践中遇到什么问题就解决什么问题\n3. **持续生产** — 保持输出频率\n4. **大量更新** — 数量积累会带来质量提升\n5. **不断改进** — 在迭代中优化\n\n### 不要做的事\n\n- 不要辞职 — 先副业起步\n- 不要过渡准备 — 行动胜过完美计划\n- 不要精选赛道 — 先做了再说\n- 不要轻易放弃 — 坚持才有积累\n- 不要迷信数据 — 数据只是参考，不是信仰\n\n### 心态\n\n- 知道喜欢什么 — 找到自己的兴趣方向\n- 把自媒体当作生意，不要当作工作 — 用创业者思维而非打工者心态\n\n### 内容方向\n\n- **教育** — 提供知识价值\n- **娱乐** — 提供情绪价值\n- **激励** — 提供精神力量\n",
+    "contentZh": "---\ncreated: 2026-05-20\nupdated: 2026-05-31\ntags: [个人, 感悟]\ntype: reflection\n---\n\n# 每日感悟\n\n## 一段话\n\n> 也许有时候你特别渴望找一个人聊聊，但是到最后你会发现，有些事是不能告诉别人的，有些事是不必告诉别人的，有些事是不能用言语告诉别人的，有些事即使告诉了别人，别人也理解不了。终究要学会自己撑伞，自己消化。\n\n## 关于自媒体的思考\n\n### 如何开始\n\n1. **立即开始** — 不要等待完美时机\n2. **按需学习** — 实践中遇到什么问题就解决什么问题\n3. **持续生产** — 保持输出频率\n4. **大量更新** — 数量积累会带来质量提升\n5. **不断改进** — 在迭代中优化\n\n### 不要做的事\n\n- 不要辞职 — 先副业起步\n- 不要过渡准备 — 行动胜过完美计划\n- 不要精选赛道 — 先做了再说\n- 不要轻易放弃 — 坚持才有积累\n- 不要迷信数据 — 数据只是参考，不是信仰\n\n### 心态\n\n- 知道喜欢什么 — 找到自己的兴趣方向\n- 把自媒体当作生意，不要当作工作 — 用创业者思维而非打工者心态\n\n### 内容方向\n\n- **教育** — 提供知识价值\n- **娱乐** — 提供情绪价值\n- **激励** — 提供精神力量\n",
+    "published": false
+  },
+  {
+    "slug": "企业-agent-从零到一",
+    "title": "企业 Agent 从零到一",
+    "titleZh": "企业 Agent 从零到一",
+    "description": "企业 Agent 从零到一    什么是企业 Agent、怎么搭建、怎么配置   创建时间：2026-06-10  ---     一、企业 Agent 是什么    一句话：   给公司定制的 AI 助手，能基于公司自己的知识回答问题、调用公司系统干活。      和通用 AI 的核心区别",
+    "descriptionZh": "企业 Agent 从零到一    什么是企业 Agent、怎么搭建、怎么配置   创建时间：2026-06-10  ---     一、企业 Agent 是什么    一句话：   给公司定制的 AI 助手，能基于公司自己的知识回答问题、调用公司系统干活。      和通用 AI 的核心区别",
+    "date": "2026-06-10",
+    "tags": [],
+    "tagsZh": [],
+    "content": "# 企业 Agent 从零到一\n\n> 什么是企业 Agent、怎么搭建、怎么配置\n> 创建时间：2026-06-10\n\n---\n\n## 一、企业 Agent 是什么\n\n**一句话：** 给公司定制的 AI 助手，能基于公司自己的知识回答问题、调用公司系统干活。\n\n### 和通用 AI 的核心区别\n\n| | 通用 AI（ChatGPT/DeepSeek） | 企业 Agent |\n|---|---|---|\n| 知识 | 截止于训练数据 | 接入公司私有知识库 |\n| 工具 | 通用搜索、计算 | 接内部 API、CRM、飞书、邮件 |\n| 权限 | 谁都能问 | 按角色/部门控制 |\n| 成本 | 按 token 付费 | 可控，可私有部署 |\n| 幻觉 | 硬答，错了不负责 | 可配置\"不知道就坦白\" |\n\n### 典型场景\n\n- **内部知识问答** — \"报销流程是什么\" → 查公司手册回答\n- **IT 支持** — \"我的 VPN 连不上\" → 查知识库给排查步骤\n- **数据查询** — \"上个月销售额多少\" → 连数据库出报表\n- **流程自动化** — \"帮我创建一个项目\" → 调 Jira API 自动创建\n- **客服替代** — 接入产品文档，7x24 回答用户问题\n\n---\n\n## 二、怎么做 — 完整技术架构\n\n### 核心流程\n\n```\n用户问题 → 检索知识库 → 拼 Prompt → 调大模型 → 返回答案\n                   ↓ 需要时\n              调 API / 查数据库\n```\n\n### 组件拆解\n\n```\n┌─────────────────────────────────────────┐\n│              用户界面                      │\n│  (Web / 飞书机器人 / 微信 / Slack)       │\n└────────────────┬────────────────────────┘\n                 ↓\n┌─────────────────────────────────────────┐\n│            Agent 编排层                   │\n│  路由→意图识别→任务分发                   │\n└────────┬──────────────┬─────────────────┘\n         ↓              ↓\n┌─────────────────┐  ┌───────────────────┐\n│    RAG 引擎      │  │  工具调用层        │\n│  检索知识库      │  │  调 API / SQL /    │\n│  匹配相关文档    │  │  发送邮件/创建工单  │\n└────────┬─────────┘  └────────┬───────────┘\n         ↓                     ↓\n┌──────────────────────────────────────────┐\n│            大模型（LLM）                  │\n│  DeepSeek / GPT / Claude / 本地开源      │\n└──────────────────────────────────────────┘\n```\n\n### 关键组件详解\n\n#### 1. 知识库（RAG = 检索增强生成）\n\n把公司文档转成 AI 能查的结构：\n\n```\n原始文档 → 解析 → 切块 → 向量化 → 存向量库 → 检索\n```\n\n**步骤拆解：**\n\n- **解析** — PDF / Word / 飞书 / 网页 → 纯文本\n  - PDF: `PyMuPDF` / `pdfplumber`\n  - Word: `python-docx`\n  - 飞书: 飞书 Open API\n  - 网页: `trafilatura` / `jina reader`\n\n- **切块** — 500-1000 token 一段，重叠 50-100 token\n  - 固定大小切：简单直接\n  - 按标题/段落切：更语义化\n\n- **向量化** — 文本 → 数字向量（\"指纹\"）\n  - 本地 `BAAI/bge-large-zh-v1.5`（中文首选）\n  - 云端 `text-embedding-3-small`\n  - 国产 `deepseek-embedding`\n\n- **存向量库**\n  - 小项目：Chroma（pip 即用）\n  - 生产：Qdrant / Milvus / pgvector\n  - 不想管：Pinecone（云服务）\n\n- **检索** — 用户提问 → 向量匹配 → 召回 Top-K 片段\n  - 一般召回 3-5 块\n  - 加 Reranker 重排序提高准确率\n\n#### 2. 工具调用（Function Calling / Tool Use）\n\nAgent 能调用的外部能力，每个工具就是 API 封装：\n\n```json\n{\n  \"type\": \"function\",\n  \"function\": {\n    \"name\": \"create_jira_ticket\",\n    \"description\": \"创建 Jira 任务\",\n    \"parameters\": {\n      \"project\": \"string\",\n      \"summary\": \"string\",\n      \"priority\": \"string\"\n    }\n  }\n}\n```\n\n典型工具集：\n- 查数据库：SQL 查询\n- 发通知：邮件 / 飞书 / 钉钉\n- 操作 CRM：创建客户 / 查询订单\n- 内部系统：OA / 审批 / 项目管理系统\n\n#### 3. Prompt 模板\n\n这是配置 Agent 行为的关键：\n\n```markdown\n你是 [公司名] 的企业助手，名叫 [Bot 名字]。\n\n## 规则\n- 只基于提供的资料回答，不要编造\n- 如果资料里没有答案，说\"我没有找到相关信息\"\n- 用中文回答，简洁专业\n- 涉及敏感数据（薪资、绩效）拒绝回答\n\n## 当前对话\n【相关资料】\n{检索到的文档片段}\n\n【用户问题】\n{用户的问题}\n```\n\n---\n\n### 三种搭建路径\n\n#### 路径 A：零代码（推荐入门）\n\n用现成平台，上传文档就能跑：\n\n- **Dify**（开源，推荐）— 拖拽式，上传文档→选模型→发布\n- **FastGPT**（国产，中文友好）\n- **腾讯云/阿里云 AI 知识库**（省心，按量付费）\n- **Coze 企业版**（字节出品）\n\n操作量：上传文档 → 点几下 → 一个小时内跑通\n\n#### 路径 B：轻量代码（小团队/个人项目）\n\n技术栈：Python + LangChain + Chroma + DeepSeek API\n\n```python\n# 最小可用的 RAG 示例（伪代码示意）\n# 1. 读文档\n# 2. 切块存 Chroma\n# 3. 用户提问时检索 + 调大模型\n# 全部代码不超过 100 行\n```\n\n操作量：半天写代码，一天调通\n\n#### 路径 C：生产级（公司正式用）\n\n技术栈：\n- 文档解析 → Unstructured API / 自建解析管道\n- 向量库 → Milvus / Qdrant 集群\n- Embedding → BGE-m3（本地部署）\n- LLM → DeepSeek / Qwen 私有部署\n- 框架 → LangChain / LangGraph / 自建编排\n- 监控 → Prompt 效果追踪 + 用户反馈收集\n\n操作量：1-2 周开发，持续迭代\n\n---\n\n## 三、怎么配置 — 关键配置项\n\n### 模型配置\n\n| 配置项 | 说明 | 推荐值 |\n|--------|------|--------|\n| 模型 | 底座大模型 | DeepSeek-v3 / GPT-4o-mini |\n| Temperature | 创造性程度 | 知识问答 0.1, 创意 0.7 |\n| Max Tokens | 最大输出长度 | 1024-2048 |\n| Top P | 采样范围 | 0.9 |\n| System Prompt | 系统人设 | 见上文模板 |\n\n### 知识库配置\n\n| 配置项 | 说明 | 推荐值 |\n|--------|------|--------|\n| Chunk Size | 切块大小 | 500-800 token |\n| Chunk Overlap | 重叠 | 50-100 token |\n| 检索数量 | 每次召回几块 | 3-5 |\n| Embedding 模型 | 向量化模型 | bge-large-zh-v1.5 |\n| Score 阈值 | 低于此分数不返回 | 0.7 |\n| Reranker | 重排序 | bge-reranker-v2-m3 |\n\n### 安全配置\n\n| 配置项 | 说明 |\n|--------|------|\n| 内容过滤 | 阻止敏感话题（薪资、裁员、内部机密） |\n| 角色权限 | 不同部门能搜不同的文档 |\n| 审计日志 | 记录每个问题和回答 |\n| 速率限制 | 防滥用，每人每分钟限制 |\n| 拒绝模板 | \"这个问题我无法回答\" |\n\n### 系统配置\n\n| 配置项 | 说明 |\n|--------|------|\n| 并发上限 | 同时处理的请求数 |\n| 缓存策略 | 重复问题缓存答案 |\n| 日志级别 | debug / info / error |\n| 告警 | API 调用失败、高延迟时通知 |\n\n---\n\n## 四、从零开始的实操路线\n\n### 第 1 天：跑通 Demo（30 分钟）\n\n1. 装 Dify（docker compose up）\n2. 上传 3-5 份文档\n3. 选个模型（DeepSeek API）\n4. 问几个问题看效果\n\n### 第 3 天：完善知识库\n\n1. 整理公司核心文档（制度、产品手册、FAQ）\n2. 分目录管理（人事/财务/技术/产品）\n3. 测试覆盖常见问题\n4. 调 chunk size 和检索数量\n\n### 第 1 周：接入实际场景\n\n1. 确定第一个使用场景（比如内部 IT 问答）\n2. 小范围灰度（技术部先用）\n3. 收集 bad case 持续优化\n4. 加一个工具调用（查员工通讯录）\n\n### 第 2 周：正式上线\n\n1. 接入公司 IM（飞书/钉钉/企业微信）\n2. 配置权限（HR 才能问薪资相关）\n3. 加监控和日志\n4. 全员推广 + 培训\n\n---\n\n## 五、不做 RAG 行不行\n\n也可以，但代价不同：\n\n### 方案 A：RAG（推荐）\n- **做法**：每次问答现场检索知识库\n- **优点**：文档更新即时生效，成本低\n- **缺点**：检索不准时效果差\n\n### 方案 B：Fine-tuning（微调）\n- **做法**：拿公司文档训练模型\n- **优点**：模型本身懂公司知识\n- **缺点**：改文档要重新训练，一次上万块，知识容易遗忘\n\n### 方案 C：全写进 Prompt\n- **做法**：把文档全塞进系统提示词\n- **优点**：实现最简单\n- **缺点**：上下文有限（128K 也有限），长篇一塌糊涂\n\n**结论：RAG 是当前最实用的方案。** 先做 RAG，如果模型本身需要适应特殊的语言风格/术语，再用微调补充。\n\n---\n\n## 六、常见问题\n\n**Q：知识库里的文档要什么样的格式？**\n> 最好是规范的结构化文档（有标题、分段、重点明确）。Word/PDF/飞书文档都可以，但垃圾进垃圾出。\n\n**Q：更新文档怎么办？**\n> 重新跑一遍解析入库，或者增量更新。RAG 模式改文档成本很低。\n\n**Q：成本高吗？**\n> 小团队（10 人以内，每天几百次问答）：一个月几十块到几百块。主要花在 API 调用上。\n\n**Q：支持多少种文档格式？**\n> PDF、Word、Markdown、TXT、HTML、飞书文档、Notion 导出等，主流格式都支持。\n\n**Q：必须用云服务吗？**\n> 可以完全私有化部署。Embedding 用 BGE 系列免费模型，LLM 用 Qwen 或 DeepSeek 开源版。\n\n**Q：检索不准怎么办？**\n> 先检查文档质量，再调 chunk size，加 Reranker，最后考虑换更好的 Embedding 模型。\n\n---\n\n## 七、推荐工具清单\n\n| 环节 | 推荐工具 |\n|------|---------|\n| 文档解析 | Unstructured, PyMuPDF, python-docx |\n| RAG 框架 | LangChain, LlamaIndex, Dify |\n| 向量库 | Chroma(开发), Qdrant(生产) |\n| Embedding | BAAI/bge-large-zh-v1.5 |\n| Reranker | BAAI/bge-reranker-v2-m3 |\n| LLM | DeepSeek API, Qwen API |\n| 部署 | Docker Compose, Kubernetes |\n| UI | 飞书机器人, 自建 Web, Slack |\n| 监控 | LangSmith, 自建日志 |\n\n---\n\n**核心记住一句话：** 企业 Agent = 公司自有知识库 + 大模型的理解能力 + 内部系统的操作能力。三个东西拼起来，就是企业专属的 AI 助手。\n",
+    "contentZh": "# 企业 Agent 从零到一\n\n> 什么是企业 Agent、怎么搭建、怎么配置\n> 创建时间：2026-06-10\n\n---\n\n## 一、企业 Agent 是什么\n\n**一句话：** 给公司定制的 AI 助手，能基于公司自己的知识回答问题、调用公司系统干活。\n\n### 和通用 AI 的核心区别\n\n| | 通用 AI（ChatGPT/DeepSeek） | 企业 Agent |\n|---|---|---|\n| 知识 | 截止于训练数据 | 接入公司私有知识库 |\n| 工具 | 通用搜索、计算 | 接内部 API、CRM、飞书、邮件 |\n| 权限 | 谁都能问 | 按角色/部门控制 |\n| 成本 | 按 token 付费 | 可控，可私有部署 |\n| 幻觉 | 硬答，错了不负责 | 可配置\"不知道就坦白\" |\n\n### 典型场景\n\n- **内部知识问答** — \"报销流程是什么\" → 查公司手册回答\n- **IT 支持** — \"我的 VPN 连不上\" → 查知识库给排查步骤\n- **数据查询** — \"上个月销售额多少\" → 连数据库出报表\n- **流程自动化** — \"帮我创建一个项目\" → 调 Jira API 自动创建\n- **客服替代** — 接入产品文档，7x24 回答用户问题\n\n---\n\n## 二、怎么做 — 完整技术架构\n\n### 核心流程\n\n```\n用户问题 → 检索知识库 → 拼 Prompt → 调大模型 → 返回答案\n                   ↓ 需要时\n              调 API / 查数据库\n```\n\n### 组件拆解\n\n```\n┌─────────────────────────────────────────┐\n│              用户界面                      │\n│  (Web / 飞书机器人 / 微信 / Slack)       │\n└────────────────┬────────────────────────┘\n                 ↓\n┌─────────────────────────────────────────┐\n│            Agent 编排层                   │\n│  路由→意图识别→任务分发                   │\n└────────┬──────────────┬─────────────────┘\n         ↓              ↓\n┌─────────────────┐  ┌───────────────────┐\n│    RAG 引擎      │  │  工具调用层        │\n│  检索知识库      │  │  调 API / SQL /    │\n│  匹配相关文档    │  │  发送邮件/创建工单  │\n└────────┬─────────┘  └────────┬───────────┘\n         ↓                     ↓\n┌──────────────────────────────────────────┐\n│            大模型（LLM）                  │\n│  DeepSeek / GPT / Claude / 本地开源      │\n└──────────────────────────────────────────┘\n```\n\n### 关键组件详解\n\n#### 1. 知识库（RAG = 检索增强生成）\n\n把公司文档转成 AI 能查的结构：\n\n```\n原始文档 → 解析 → 切块 → 向量化 → 存向量库 → 检索\n```\n\n**步骤拆解：**\n\n- **解析** — PDF / Word / 飞书 / 网页 → 纯文本\n  - PDF: `PyMuPDF` / `pdfplumber`\n  - Word: `python-docx`\n  - 飞书: 飞书 Open API\n  - 网页: `trafilatura` / `jina reader`\n\n- **切块** — 500-1000 token 一段，重叠 50-100 token\n  - 固定大小切：简单直接\n  - 按标题/段落切：更语义化\n\n- **向量化** — 文本 → 数字向量（\"指纹\"）\n  - 本地 `BAAI/bge-large-zh-v1.5`（中文首选）\n  - 云端 `text-embedding-3-small`\n  - 国产 `deepseek-embedding`\n\n- **存向量库**\n  - 小项目：Chroma（pip 即用）\n  - 生产：Qdrant / Milvus / pgvector\n  - 不想管：Pinecone（云服务）\n\n- **检索** — 用户提问 → 向量匹配 → 召回 Top-K 片段\n  - 一般召回 3-5 块\n  - 加 Reranker 重排序提高准确率\n\n#### 2. 工具调用（Function Calling / Tool Use）\n\nAgent 能调用的外部能力，每个工具就是 API 封装：\n\n```json\n{\n  \"type\": \"function\",\n  \"function\": {\n    \"name\": \"create_jira_ticket\",\n    \"description\": \"创建 Jira 任务\",\n    \"parameters\": {\n      \"project\": \"string\",\n      \"summary\": \"string\",\n      \"priority\": \"string\"\n    }\n  }\n}\n```\n\n典型工具集：\n- 查数据库：SQL 查询\n- 发通知：邮件 / 飞书 / 钉钉\n- 操作 CRM：创建客户 / 查询订单\n- 内部系统：OA / 审批 / 项目管理系统\n\n#### 3. Prompt 模板\n\n这是配置 Agent 行为的关键：\n\n```markdown\n你是 [公司名] 的企业助手，名叫 [Bot 名字]。\n\n## 规则\n- 只基于提供的资料回答，不要编造\n- 如果资料里没有答案，说\"我没有找到相关信息\"\n- 用中文回答，简洁专业\n- 涉及敏感数据（薪资、绩效）拒绝回答\n\n## 当前对话\n【相关资料】\n{检索到的文档片段}\n\n【用户问题】\n{用户的问题}\n```\n\n---\n\n### 三种搭建路径\n\n#### 路径 A：零代码（推荐入门）\n\n用现成平台，上传文档就能跑：\n\n- **Dify**（开源，推荐）— 拖拽式，上传文档→选模型→发布\n- **FastGPT**（国产，中文友好）\n- **腾讯云/阿里云 AI 知识库**（省心，按量付费）\n- **Coze 企业版**（字节出品）\n\n操作量：上传文档 → 点几下 → 一个小时内跑通\n\n#### 路径 B：轻量代码（小团队/个人项目）\n\n技术栈：Python + LangChain + Chroma + DeepSeek API\n\n```python\n# 最小可用的 RAG 示例（伪代码示意）\n# 1. 读文档\n# 2. 切块存 Chroma\n# 3. 用户提问时检索 + 调大模型\n# 全部代码不超过 100 行\n```\n\n操作量：半天写代码，一天调通\n\n#### 路径 C：生产级（公司正式用）\n\n技术栈：\n- 文档解析 → Unstructured API / 自建解析管道\n- 向量库 → Milvus / Qdrant 集群\n- Embedding → BGE-m3（本地部署）\n- LLM → DeepSeek / Qwen 私有部署\n- 框架 → LangChain / LangGraph / 自建编排\n- 监控 → Prompt 效果追踪 + 用户反馈收集\n\n操作量：1-2 周开发，持续迭代\n\n---\n\n## 三、怎么配置 — 关键配置项\n\n### 模型配置\n\n| 配置项 | 说明 | 推荐值 |\n|--------|------|--------|\n| 模型 | 底座大模型 | DeepSeek-v3 / GPT-4o-mini |\n| Temperature | 创造性程度 | 知识问答 0.1, 创意 0.7 |\n| Max Tokens | 最大输出长度 | 1024-2048 |\n| Top P | 采样范围 | 0.9 |\n| System Prompt | 系统人设 | 见上文模板 |\n\n### 知识库配置\n\n| 配置项 | 说明 | 推荐值 |\n|--------|------|--------|\n| Chunk Size | 切块大小 | 500-800 token |\n| Chunk Overlap | 重叠 | 50-100 token |\n| 检索数量 | 每次召回几块 | 3-5 |\n| Embedding 模型 | 向量化模型 | bge-large-zh-v1.5 |\n| Score 阈值 | 低于此分数不返回 | 0.7 |\n| Reranker | 重排序 | bge-reranker-v2-m3 |\n\n### 安全配置\n\n| 配置项 | 说明 |\n|--------|------|\n| 内容过滤 | 阻止敏感话题（薪资、裁员、内部机密） |\n| 角色权限 | 不同部门能搜不同的文档 |\n| 审计日志 | 记录每个问题和回答 |\n| 速率限制 | 防滥用，每人每分钟限制 |\n| 拒绝模板 | \"这个问题我无法回答\" |\n\n### 系统配置\n\n| 配置项 | 说明 |\n|--------|------|\n| 并发上限 | 同时处理的请求数 |\n| 缓存策略 | 重复问题缓存答案 |\n| 日志级别 | debug / info / error |\n| 告警 | API 调用失败、高延迟时通知 |\n\n---\n\n## 四、从零开始的实操路线\n\n### 第 1 天：跑通 Demo（30 分钟）\n\n1. 装 Dify（docker compose up）\n2. 上传 3-5 份文档\n3. 选个模型（DeepSeek API）\n4. 问几个问题看效果\n\n### 第 3 天：完善知识库\n\n1. 整理公司核心文档（制度、产品手册、FAQ）\n2. 分目录管理（人事/财务/技术/产品）\n3. 测试覆盖常见问题\n4. 调 chunk size 和检索数量\n\n### 第 1 周：接入实际场景\n\n1. 确定第一个使用场景（比如内部 IT 问答）\n2. 小范围灰度（技术部先用）\n3. 收集 bad case 持续优化\n4. 加一个工具调用（查员工通讯录）\n\n### 第 2 周：正式上线\n\n1. 接入公司 IM（飞书/钉钉/企业微信）\n2. 配置权限（HR 才能问薪资相关）\n3. 加监控和日志\n4. 全员推广 + 培训\n\n---\n\n## 五、不做 RAG 行不行\n\n也可以，但代价不同：\n\n### 方案 A：RAG（推荐）\n- **做法**：每次问答现场检索知识库\n- **优点**：文档更新即时生效，成本低\n- **缺点**：检索不准时效果差\n\n### 方案 B：Fine-tuning（微调）\n- **做法**：拿公司文档训练模型\n- **优点**：模型本身懂公司知识\n- **缺点**：改文档要重新训练，一次上万块，知识容易遗忘\n\n### 方案 C：全写进 Prompt\n- **做法**：把文档全塞进系统提示词\n- **优点**：实现最简单\n- **缺点**：上下文有限（128K 也有限），长篇一塌糊涂\n\n**结论：RAG 是当前最实用的方案。** 先做 RAG，如果模型本身需要适应特殊的语言风格/术语，再用微调补充。\n\n---\n\n## 六、常见问题\n\n**Q：知识库里的文档要什么样的格式？**\n> 最好是规范的结构化文档（有标题、分段、重点明确）。Word/PDF/飞书文档都可以，但垃圾进垃圾出。\n\n**Q：更新文档怎么办？**\n> 重新跑一遍解析入库，或者增量更新。RAG 模式改文档成本很低。\n\n**Q：成本高吗？**\n> 小团队（10 人以内，每天几百次问答）：一个月几十块到几百块。主要花在 API 调用上。\n\n**Q：支持多少种文档格式？**\n> PDF、Word、Markdown、TXT、HTML、飞书文档、Notion 导出等，主流格式都支持。\n\n**Q：必须用云服务吗？**\n> 可以完全私有化部署。Embedding 用 BGE 系列免费模型，LLM 用 Qwen 或 DeepSeek 开源版。\n\n**Q：检索不准怎么办？**\n> 先检查文档质量，再调 chunk size，加 Reranker，最后考虑换更好的 Embedding 模型。\n\n---\n\n## 七、推荐工具清单\n\n| 环节 | 推荐工具 |\n|------|---------|\n| 文档解析 | Unstructured, PyMuPDF, python-docx |\n| RAG 框架 | LangChain, LlamaIndex, Dify |\n| 向量库 | Chroma(开发), Qdrant(生产) |\n| Embedding | BAAI/bge-large-zh-v1.5 |\n| Reranker | BAAI/bge-reranker-v2-m3 |\n| LLM | DeepSeek API, Qwen API |\n| 部署 | Docker Compose, Kubernetes |\n| UI | 飞书机器人, 自建 Web, Slack |\n| 监控 | LangSmith, 自建日志 |\n\n---\n\n**核心记住一句话：** 企业 Agent = 公司自有知识库 + 大模型的理解能力 + 内部系统的操作能力。三个东西拼起来，就是企业专属的 AI 助手。\n",
+    "published": false
   }
 ]

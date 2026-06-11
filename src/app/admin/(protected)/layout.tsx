@@ -49,6 +49,12 @@ export default function ProtectedLayout({
               >
                 新建文章
               </a>
+              <a
+                href="/admin/import"
+                className="text-gray-600 hover:text-gray-900"
+              >
+                Obsidian 导入
+              </a>
             </nav>
           </div>
           <button

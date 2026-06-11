@@ -12,6 +12,7 @@ export interface Post {
   tagsZh: string[];
   content: string;
   contentZh: string;
+  published: boolean;
 }
 
 const dataPath = path.join(process.cwd(), "data", "posts.json");
@@ -25,8 +26,12 @@ function readPosts(): Post[] {
   }
 }
 
+function savePosts(posts: Post[]) {
+  fs.writeFileSync(dataPath, JSON.stringify(posts, null, 2), "utf-8");
+}
+
 export function getAllPosts(locale: string) {
-  const posts = readPosts();
+  const posts = readPosts().filter((p) => p.published);
   return posts.map((p) => ({
     slug: p.slug,
     title: locale === "zh" ? p.titleZh : p.title,
@@ -38,7 +43,7 @@ export function getAllPosts(locale: string) {
 
 export function getPostBySlug(slug: string, locale: string) {
   const posts = readPosts();
-  const post = posts.find((p) => p.slug === slug);
+  const post = posts.find((p) => p.slug === slug && p.published);
   if (!post) return null;
   return {
     slug: post.slug,
@@ -50,5 +55,4 @@ export function getPostBySlug(slug: string, locale: string) {
   };
 }
 
-/** Export for API use — reads raw data */
-export { readPosts };
+export { readPosts, savePosts };

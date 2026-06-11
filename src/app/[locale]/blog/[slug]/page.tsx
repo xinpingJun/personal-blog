@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { getPostBySlug } from "@/lib/posts";
+import { MarkdownContent } from "@/components/MarkdownContent";
 
 export default async function PostPage({
   params,
@@ -42,10 +43,8 @@ export default async function PostPage({
         </div>
       </header>
 
-      <div className="prose prose-gray max-w-none leading-relaxed dark:prose-invert">
-        <p className="text-lg leading-8 text-gray-700 dark:text-gray-300">
-          {post.content}
-        </p>
+      <div className="prose prose-gray max-w-none dark:prose-invert">
+        <MarkdownContent content={post.content} />
       </div>
     </article>
   );

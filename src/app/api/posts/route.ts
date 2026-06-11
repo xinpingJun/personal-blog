@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readPosts, Post } from "@/lib/posts";
-import fs from "fs";
-import path from "path";
+import { readPosts, savePosts, Post } from "@/lib/posts";
 
-const dataPath = path.join(process.cwd(), "data", "posts.json");
-
-function savePosts(posts: Post[]) {
-  fs.writeFileSync(dataPath, JSON.stringify(posts, null, 2), "utf-8");
-}
-
-export async function GET() {
+export async function GET(request: NextRequest) {
   const posts = readPosts();
+  const { searchParams } = new URL(request.url);
+  const filter = searchParams.get("filter");
+
+  if (filter === "published") {
+    return NextResponse.json(posts.filter((p) => p.published));
+  }
+  if (filter === "draft") {
+    return NextResponse.json(posts.filter((p) => !p.published));
+  }
   return NextResponse.json(posts);
 }
 
@@ -20,19 +21,13 @@ export async function POST(request: NextRequest) {
     const posts = readPosts();
 
     if (posts.some((p) => p.slug === body.slug)) {
-      return NextResponse.json(
-        { error: "Slug 已存在" },
-        { status: 409 }
-      );
+      return NextResponse.json({ error: "Slug 已存在" }, { status: 409 });
     }
 
-    posts.push(body);
+    posts.push({ ...body, published: body.published ?? false });
     savePosts(posts);
-    return NextResponse.json(body, { status: 201 });
+    return NextResponse.json(posts[posts.length - 1], { status: 201 });
   } catch {
-    return NextResponse.json(
-      { error: "创建失败" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "创建失败" }, { status: 400 });
   }
 }
