@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "prompt-engineering-guide",
+    "title": "Prompt Engineering: A Practical Guide",
+    "titleZh": "提示工程实战指南",
+    "description": "Learn how to craft effective prompts for large language models, from basic techniques to advanced patterns like chain-of-thought and few-shot learning.",
+    "descriptionZh": "学习如何为大语言模型编写高效的提示词，从基础技巧到链式思考和少样本学习等高级模式。",
+    "date": "2026-06-11",
+    "tags": ["AI", "LLM", "Tutorial"],
+    "tagsZh": ["AI", "大语言模型", "教程"],
+    "content": "Prompt engineering is the art of communicating with AI models effectively. In this guide, I'll cover the key techniques I've learned from building production AI applications. We'll start with basic principles like being specific and providing context, then move to advanced patterns like chain-of-thought prompting, few-shot learning, and structured output generation.",
+    "contentZh": "提示工程是与 AI 模型有效沟通的艺术。在这篇指南中，我会分享从构建生产级 AI 应用中学到的关键技术。我们从基本原开始——比如明确具体、提供上下文，然后深入到链式思考提示、少样本学习和结构化输出生成等高级模式。"
+  },
+  {
+    "slug": "building-ai-agents",
+    "title": "Building AI Agents with LangChain",
+    "titleZh": "用 LangChain 构建 AI Agent",
+    "description": "A hands-on introduction to building autonomous AI agents that can reason, use tools, and complete complex tasks.",
+    "descriptionZh": "一个动手实践的入门指南，教你构建能推理、使用工具和完成复杂任务的自主 AI Agent。",
+    "date": "2026-06-08",
+    "tags": ["AI", "Python", "Tutorial"],
+    "tagsZh": ["AI", "Python", "教程"],
+    "content": "AI agents represent a paradigm shift in how we interact with AI. Instead of simple Q&A, agents can break down complex tasks, use external tools, and iterate toward solutions. In this post, I'll walk through building a practical agent using LangChain that can search the web, run code, and generate reports.",
+    "contentZh": "AI Agent 代表了人与 AI 交互方式的范式转变。不再是简单的问答，Agent 可以分解复杂任务、使用外部工具并迭代地找到解决方案。在这篇文章中，我会带你用 LangChain 构建一个能搜索网页、运行代码和生成报告的实用 Agent。"
+  },
+  {
+    "slug": "rag-systems-explained",
+    "title": "RAG Systems: From Theory to Production",
+    "titleZh": "RAG 系统：从理论到生产",
+    "description": "Everything you need to know about Retrieval-Augmented Generation — chunking strategies, embedding models, vector databases, and evaluation.",
+    "descriptionZh": "关于检索增强生成你需要知道的一切——分块策略、嵌入模型、向量数据库和评估方法。",
+    "date": "2026-06-05",
+    "tags": ["AI", "LLM", "Python"],
+    "tagsZh": ["AI", "大语言模型", "Python"],
+    "content": "Retrieval-Augmented Generation (RAG) is one of the most practical AI patterns for production applications. By combining retrieval from a knowledge base with generative AI, RAG systems can provide accurate, up-to-date answers. This post covers document chunking strategies, embedding model selection, vector database setup, and evaluation metrics.",
+    "contentZh": "检索增强生成（RAG）是生产级应用中最实用的 AI 模式之一。通过从知识库检索结合生成式 AI，RAG 系统能提供准确、最新的答案。这篇文章涵盖文档分块策略、嵌入模型选择、向量数据库搭建和评估指标。"
+  },
+  {
+    "slug": "fine-tuning-llms",
+    "title": "Fine-Tuning LLMs on a Budget",
+    "titleZh": "低成本微调大语言模型",
+    "description": "How to fine-tune open-source language models with limited compute using LoRA, QLoRA, and other efficient techniques.",
+    "descriptionZh": "如何使用 LoRA、QLoRA 等高效技术在有限算力下微调开源语言模型。",
+    "date": "2026-06-02",
+    "tags": ["AI", "LLM", "Python"],
+    "tagsZh": ["AI", "大语言模型", "Python"],
+    "content": "Fine-tuning doesn't require a supercomputer anymore. With techniques like LoRA and QLoRA, you can adapt powerful models to your domain with a single GPU. In this post, I'll share my workflow for fine-tuning Mistral and Llama models for specific tasks, including data preparation, training configuration, and evaluation.",
+    "contentZh": "微调不再需要超级计算机了。借助 LoRA 和 QLoRA 等技术，你可以在单 GPU 上将强大的模型适配到你的领域。在这篇文章中，我会分享微调 Mistral 和 Llama 模型的工作流，包括数据准备、训练配置和评估。"
+  }
+]

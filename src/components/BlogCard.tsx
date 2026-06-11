@@ -12,13 +12,17 @@ interface BlogCardProps {
 }
 
 const tagColors: Record<string, { bg: string; text: string }> = {
+  AI: { bg: "rgba(168, 85, 247, 0.1)", text: "#a855f7" },
+  LLM: { bg: "rgba(59, 130, 246, 0.1)", text: "#3b82f6" },
+  Python: { bg: "rgba(34, 197, 94, 0.1)", text: "#16a34a" },
+  Tutorial: { bg: "rgba(249, 115, 22, 0.1)", text: "#f97316" },
   React: { bg: "rgba(66, 66, 250, 0.1)", text: "var(--color-primary)" },
   Nextjs: { bg: "rgba(107, 114, 128, 0.1)", text: "var(--color-text)" },
   CSS: { bg: "rgba(255, 107, 107, 0.1)", text: "#ff6b6b" },
   JavaScript: { bg: "rgba(255, 217, 61, 0.15)", text: "#b8860b" },
   TypeScript: { bg: "rgba(66, 66, 250, 0.1)", text: "var(--color-primary)" },
   Design: { bg: "rgba(168, 85, 247, 0.1)", text: "#a855f7" },
-  Tutorial: { bg: "rgba(34, 197, 94, 0.1)", text: "#16a34a" },
+  RAG: { bg: "rgba(236, 72, 153, 0.1)", text: "#ec4899" },
 };
 
 export default function BlogCard({ title, description, date, tags, slug, index }: BlogCardProps) {
@@ -30,43 +34,33 @@ export default function BlogCard({ title, description, date, tags, slug, index }
     >
       <Link
         href={`/blog/${slug}`}
-        className="group relative block overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
+        className="group block rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 transition hover:shadow-md"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
       >
-        {/* Hover gradient overlay */}
-        <div
-          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background: "linear-gradient(135deg, var(--color-primary) 0%, transparent 50%)",
-            opacity: 0.03,
-          }}
-        />
-
-        <div className="relative">
-          <div className="flex items-center gap-2 text-sm text-[var(--color-muted)]">
-            <time>{date}</time>
-          </div>
-          <h3 className="mt-2 text-xl font-bold transition-colors duration-300 group-hover:text-[var(--color-primary)] sm:text-2xl">
-            {title}
-          </h3>
-          <p className="mt-3 leading-relaxed text-[var(--color-muted)]">
-            {description}
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {tags.map((tag) => {
-              const color = tagColors[tag] || { bg: "rgba(107, 114, 128, 0.1)", text: "var(--color-muted)" };
-              return (
-                <span
-                  key={tag}
-                  className="rounded-full px-3 py-1 text-xs font-medium"
-                  style={{ background: color.bg, color: color.text }}
-                >
-                  {tag}
-                </span>
-              );
-            })}
-          </div>
+        <div className="mb-3 flex flex-wrap gap-2">
+          {tags.map((tag) => {
+            const colors = tagColors[tag] || {
+              bg: "rgba(107, 114, 128, 0.1)",
+              text: "#6b7280",
+            };
+            return (
+              <span
+                key={tag}
+                className="rounded-full px-3 py-1 text-xs font-medium"
+                style={{ backgroundColor: colors.bg, color: colors.text }}
+              >
+                {tag}
+              </span>
+            );
+          })}
         </div>
+        <h2 className="mb-2 text-xl font-bold text-[var(--color-text)] transition group-hover:text-[var(--color-primary)]">
+          {title}
+        </h2>
+        <p className="mb-3 leading-relaxed text-[var(--color-muted)]">
+          {description}
+        </p>
+        <time className="text-sm text-[var(--color-muted)]">{date}</time>
       </Link>
     </motion.article>
   );

@@ -8,18 +8,18 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden px-6 pt-28 pb-20 sm:pt-36 sm:pb-28">
-      {/* Decorative gradient blobs */}
       <div className="gradient-blob -left-32 -top-32 h-96 w-96" style={{ background: "var(--color-primary)", opacity: 0.12 }} />
-      <div className="gradient-blob -right-32 -bottom-32 h-80 w-80" style={{ background: "#ff6b6b", opacity: 0.1 }} />
-      <div className="gradient-blob left-1/3 top-1/2 h-64 w-64" style={{ background: "#ffd93d", opacity: 0.08 }} />
+      <div className="gradient-blob -right-32 -bottom-32 h-80 w-80" style={{ background: "#22d3ee", opacity: 0.1 }} />
+      <div className="gradient-blob left-1/3 top-1/2 h-64 w-64" style={{ background: "#a78bfa", opacity: 0.08 }} />
 
       <div className="relative mx-auto max-w-2xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-4 inline-block rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-1.5 text-sm text-[var(--color-muted)]"
+          className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-1.5 text-sm text-[var(--color-muted)]"
         >
-          ✨ {t("greeting")}
+          <span className="text-base">🤖</span>
+          {t("greeting")}
         </motion.div>
 
         <motion.h1
@@ -36,7 +36,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-[var(--color-muted)]"
+          className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[var(--color-muted)]"
         >
           {t("subtitle")}
         </motion.p>

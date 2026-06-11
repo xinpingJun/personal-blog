@@ -2,14 +2,15 @@
   "nav": {
     "home": "Home",
     "blog": "Blog",
-    "about": "About"
+    "about": "About",
+    "ai": "AI"
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "name": "Your Name",
-    "subtitle": "I write about web development, design, and creative coding.",
-    "cta": "Read my blog",
-    "cta_about": "About me"
+    "name": "AI Builder",
+    "subtitle": "Exploring artificial intelligence, machine learning, and building things that think. I write about LLMs, agents, computer vision, and the future of intelligent software.",
+    "cta": "Explore AI articles",
+    "cta_about": "About this blog"
   },
   "blog": {
     "title": "Latest Posts",
@@ -19,7 +20,9 @@
   },
   "about": {
     "title": "About Me",
-    "content": "I'm a developer and designer who loves building beautiful, interactive web experiences. I enjoy working with modern technologies like React, Next.js, and Tailwind CSS to create delightful user interfaces."
+    "content": "This blog is my personal exploration of artificial intelligence. I build AI-powered applications, experiment with large language models, and share what I learn along the way. Topics include prompt engineering, AI agents, RAG systems, fine-tuning, and practical AI development.",
+    "ai_note_title": "What you'll find here",
+    "ai_note": "Practical guides, lessons learned, and deep dives into AI development — from Python scripts to full-stack AI applications."
   },
   "footer": {
     "credit": "Built with Next.js & Tailwind CSS"

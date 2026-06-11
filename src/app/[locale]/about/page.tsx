@@ -19,6 +19,7 @@ export default async function AboutPage({
         </h1>
 
         <div className="space-y-6">
+          {/* Main intro */}
           <div
             className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-8 leading-relaxed"
             style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
@@ -28,7 +29,18 @@ export default async function AboutPage({
             </p>
           </div>
 
-          {/* Skills section */}
+          {/* AI note */}
+          <div
+            className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-8"
+            style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
+          >
+            <h2 className="mb-3 text-xl font-bold">{t("ai_note_title")}</h2>
+            <p className="leading-7 text-[var(--color-muted)]">
+              {t("ai_note")}
+            </p>
+          </div>
+
+          {/* Skills */}
           <div
             className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-8"
             style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
@@ -37,7 +49,12 @@ export default async function AboutPage({
               {locale === "zh" ? "技能" : "Skills"}
             </h2>
             <div className="flex flex-wrap gap-3">
-              {["React", "Next.js", "TypeScript", "JavaScript", "CSS", "Tailwind", "Node.js", "Python"].map((skill) => (
+              {[
+                "LLM", "RAG", "AI Agents",
+                "Python", "TypeScript", "Next.js",
+                "LangChain", "Vector DBs", "Fine-tuning",
+                "Prompt Engineering", "Computer Vision"
+              ].map((skill) => (
                 <span
                   key={skill}
                   className="rounded-full border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"

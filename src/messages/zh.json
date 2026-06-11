@@ -2,14 +2,15 @@
   "nav": {
     "home": "首页",
     "blog": "文章",
-    "about": "关于"
+    "about": "关于",
+    "ai": "AI"
   },
   "hero": {
     "greeting": "你好，我是",
-    "name": "你的名字",
-    "subtitle": "写写 Web 开发、设计和创意编程那些事。",
-    "cta": "阅读博客",
-    "cta_about": "关于我"
+    "name": "AI 创作者",
+    "subtitle": "探索人工智能、机器学习和智能应用的构建。写写大语言模型、AI Agent、计算机视觉和智能软件的未来。",
+    "cta": "浏览 AI 文章",
+    "cta_about": "关于本博客"
   },
   "blog": {
     "title": "最新文章",
@@ -19,7 +20,9 @@
   },
   "about": {
     "title": "关于我",
-    "content": "我是一名开发者和设计师，热爱构建美观、交互丰富的 Web 体验。我喜欢使用 React、Next.js 和 Tailwind CSS 等现代技术来创建令人愉悦的用户界面。"
+    "content": "这个博客是我个人对人工智能的探索。我构建 AI 驱动的应用，实验大语言模型，并分享一路学到的东西。涵盖提示工程、AI Agent、RAG 系统、微调以及实用的 AI 开发。",
+    "ai_note_title": "你会在这里看到什么",
+    "ai_note": "实用的教程、经验总结和对 AI 开发的深入探讨 — 从 Python 脚本到全栈 AI 应用。"
   },
   "footer": {
     "credit": "使用 Next.js & Tailwind CSS 构建"
