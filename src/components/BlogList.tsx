@@ -11,7 +11,7 @@ export default async function BlogList({
   showViewAll?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: "blog" });
-  const posts = getAllPosts(locale);
+  const posts = await getAllPosts(locale);
 
   if (posts.length === 0) {
     return (

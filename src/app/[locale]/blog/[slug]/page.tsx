@@ -11,7 +11,7 @@ export default async function PostPage({
 }) {
   const { locale, slug } = await params;
   const t = await getTranslations({ locale, namespace: "blog" });
-  const post = getPostBySlug(slug, locale);
+  const post = await getPostBySlug(slug, locale);
 
   if (!post) notFound();
 

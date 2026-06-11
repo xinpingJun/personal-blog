@@ -4,13 +4,12 @@ import path from "path";
 import { readPosts, savePosts, Post } from "@/lib/posts";
 
 function slugify(text: string): string {
-  // Remove Chinese characters and special chars, keep ASCII
   return text
     .toLowerCase()
-    .replace(/[\u4e00-\u9fff]+/g, "") // remove CJK
-    .replace(/[^\w\s-]/g, "")         // remove special chars
-    .replace(/[\s_]+/g, "-")          // spaces to hyphens
-    .replace(/^-+|-+$/g, "")          // trim hyphens
+    .replace(/[\u4e00-\u9fff]+/g, "")
+    .replace(/[^\w\s-]/g, "")
+    .replace(/[\s_]+/g, "-")
+    .replace(/^-+|-+$/g, "")
     .substring(0, 60) || "imported";
 }
 
@@ -42,7 +41,7 @@ export async function POST(request: NextRequest) {
 
     const slug = slugify(title);
 
-    const posts = readPosts();
+    const posts = await readPosts();
     let finalSlug = slug;
     let counter = 1;
     while (posts.some((p) => p.slug === finalSlug)) {
@@ -65,7 +64,7 @@ export async function POST(request: NextRequest) {
     };
 
     posts.push(newPost);
-    savePosts(posts);
+    await savePosts(posts);
     return NextResponse.json(newPost, { status: 201 });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "导入失败";

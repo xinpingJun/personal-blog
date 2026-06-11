@@ -6,7 +6,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  const posts = readPosts();
+  const posts = await readPosts();
   const post = posts.find((p) => p.slug === slug);
   if (!post) {
     return NextResponse.json({ error: "文章不存在" }, { status: 404 });
@@ -21,7 +21,7 @@ export async function PUT(
   try {
     const { slug } = await params;
     const body: Partial<Post> = await request.json();
-    const posts = readPosts();
+    const posts = await readPosts();
     const index = posts.findIndex((p) => p.slug === slug);
 
     if (index === -1) {
@@ -38,7 +38,7 @@ export async function PUT(
     }
 
     posts[index] = { ...posts[index], ...body };
-    savePosts(posts);
+    await savePosts(posts);
     return NextResponse.json(posts[index]);
   } catch {
     return NextResponse.json({ error: "更新失败" }, { status: 400 });
@@ -50,7 +50,7 @@ export async function DELETE(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  const posts = readPosts();
+  const posts = await readPosts();
   const index = posts.findIndex((p) => p.slug === slug);
 
   if (index === -1) {
@@ -58,6 +58,6 @@ export async function DELETE(
   }
 
   posts.splice(index, 1);
-  savePosts(posts);
+  await savePosts(posts);
   return NextResponse.json({ success: true });
 }

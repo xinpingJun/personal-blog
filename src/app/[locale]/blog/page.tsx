@@ -9,7 +9,7 @@ export default async function BlogPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "blog" });
-  const posts = getAllPosts(locale);
+  const posts = await getAllPosts(locale);
 
   return (
     <div className="px-6 pt-28 pb-16">
