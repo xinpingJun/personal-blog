@@ -6,6 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const navItems = [
+  { href: '/skills', key: 'skills' },
   { href: "/blog", key: "blog" },
   { href: "/about", key: "about" },
 ];

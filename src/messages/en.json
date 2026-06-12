@@ -3,7 +3,8 @@
     "home": "Home",
     "blog": "Blog",
     "about": "About",
-    "ai": "AI"
+    "ai": "AI",
+    "skills": "Skills"
   },
   "hero": {
     "greeting": "Hi, I'm",
