@@ -11,7 +11,8 @@ export interface SkillPack {
   price: number;           // cents (e.g. 1990 = ¥19.90)
   currency: string;        // "cny"
   blobUrl: string;         // Vercel Blob URL for the downloadable zip
-  imageUrl?: string;       // optional preview image
+  imageUrl?: string;
+  buyUrl?: string;        // external purchase link (afdian, etc)       // optional preview image
   highlights: string[];    // feature bullet points
 }
 

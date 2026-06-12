@@ -10,6 +10,7 @@ interface SkillPack {
   descriptionZh: string;
   price: number;
   currency: string;
+  buyUrl?: string;
   imageUrl?: string;
   highlights: string[];
 }
@@ -22,7 +23,6 @@ function formatPrice(cents: number, currency: string): string {
 export default function SkillsPage() {
   const [skills, setSkills] = useState<SkillPack[]>([]);
   const [loading, setLoading] = useState(true);
-  const [buying, setBuying] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/skills")
@@ -33,23 +33,6 @@ export default function SkillsPage() {
       })
       .catch(() => setLoading(false));
   }, []);
-
-  async function handleBuy(slug: string) {
-    setBuying(slug);
-    try {
-      const res = await fetch(`/api/skills/${slug}/checkout`, { method: "POST" });
-      const data = await res.json();
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        alert(data.error || "创建订单失败");
-      }
-    } catch {
-      alert("网络错误");
-    } finally {
-      setBuying(null);
-    }
-  }
 
   return (
     <div className="px-6 pt-28 pb-16">
@@ -73,8 +56,20 @@ export default function SkillsPage() {
             加载中...
           </div>
         ) : skills.length === 0 ? (
-          <div className="py-16 text-center">
+          <div className="py-16 text-center space-y-4">
             <p className="text-sm text-[var(--color-muted)]">Skill 包准备中，敬请期待</p>
+            <p className="text-xs text-[var(--color-muted)] opacity-50">
+              你也可以在{" "}
+              <a
+                href="https://afdian.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--color-accent)] underline underline-offset-2 hover:opacity-80"
+              >
+                爱发电
+              </a>
+              {" "}关注我
+            </p>
           </div>
         ) : (
           <div className="space-y-6">
@@ -120,13 +115,16 @@ export default function SkillsPage() {
                   >
                     {formatPrice(skill.price, skill.currency)}
                   </span>
-                  <button
-                    onClick={() => handleBuy(skill.slug)}
-                    disabled={buying === skill.slug}
-                    className="rounded-lg bg-[var(--color-accent)] px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110 disabled:opacity-50"
-                  >
-                    {buying === skill.slug ? "跳转中..." : "立即购买"}
-                  </button>
+                  {skill.buyUrl ? (
+                    <a
+                      href={skill.buyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg bg-[var(--color-accent)] px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110"
+                    >
+                      立即购买
+                    </a>
+                  ) : null}
                 </div>
               </div>
             ))}
