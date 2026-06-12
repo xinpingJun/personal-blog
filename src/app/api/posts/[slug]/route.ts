@@ -40,8 +40,10 @@ export async function PUT(
     posts[index] = { ...posts[index], ...body };
     await savePosts(posts);
     return NextResponse.json(posts[index]);
-  } catch {
-    return NextResponse.json({ error: "更新失败" }, { status: 400 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "未知错误";
+    console.error("[PUT] Update failed:", message, err);
+    return NextResponse.json({ error: "更新失败", detail: message }, { status: 400 });
   }
 }
 

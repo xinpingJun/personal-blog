@@ -27,7 +27,9 @@ export async function POST(request: NextRequest) {
     posts.push({ ...body, published: body.published ?? false });
     await savePosts(posts);
     return NextResponse.json(posts[posts.length - 1], { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "创建失败" }, { status: 400 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "未知错误";
+    console.error("[POST] Create failed:", message, err);
+    return NextResponse.json({ error: "创建失败", detail: message }, { status: 400 });
   }
 }
